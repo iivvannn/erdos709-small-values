@@ -1,0 +1,12 @@
+22 rows agree in all fields. Coverage and fragment counts OK.
+k triples forced_points forced_steps total
+10 1 0 0 0
+11 2 0 0 0
+12 5 10 0 10
+13 5 562 7 569
+14 9 285679 647 286326
+All eight cases in the hand proof excluded.
+Five explicit lower-bound examples checked.
+Clique enumeration agrees with brute force on a 28-vertex test.
+Both exclusion types detected. Realizable family left unresolved as required.
+PASS

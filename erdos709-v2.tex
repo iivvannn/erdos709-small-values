@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,fancyvrb,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{18374A}
+\definecolor{accent}{HTML}{006C64}
+\definecolor{muted}{HTML}{4A6472}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+ pdftitle={Distinct multiples in three blocks: exact values through n = 14},
+ pdfauthor={Iván Fuentes},bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}\bfseries ERD\H OS 709\quad / \quad PROPOSED PARTIAL RESULT}
+\fancyhead[R]{\small\sffamily\color{muted}Distinct multiples in three blocks}
+\fancyfoot[L]{\small\sffamily\color{muted}Iv\'an Fuentes\quad / \quad 21 December 2026\quad / \quad v2}
+\fancyfoot[R]{\small\sffamily\color{accent}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\sect}[1]{\section*{\color{ink}\sffamily #1}}
+\newcommand{\subt}[1]{\par\smallskip{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lab}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\refcode}{\texttt{checks/verify.py}}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Statement and scope}{intro}
+{\LARGE\bfseries\color{ink}Distinct multiples in three blocks\par}
+{\Large\color{ink}Exact values through \(n=14\) for Erd\H os Problem \#709\par}
+{\sffamily\small Project coordinated by Iv\'an Fuentes}\hfill{\sffamily\small\color{muted}AI draft for review \enspace / \enspace 21 December 2026}
+
+\smallskip
+\lab{Abstract.}
+Let \(A\) be a set of \(n\) distinct integers at least two, with maximum \(M\).
+We prove that every block of \(3M\) consecutive integers contains a different
+multiple for each member of \(A\) whenever \(n\le14\).
+The proof is elementary through \(n=12\). For \(n=13,14\), it reduces to
+a finite enumeration of ordered point patterns and exact linear elimination,
+with no bound on \(M\). The complete verification program is included.
+The upper bound holds even for independently translated progressions.
+We do not determine the asymptotic order of the multiplier.
+
+\sect{1\quad Statement and scope}
+Call \(c\ge0\) admissible for \(n\) if, for every such set \(A\), every
+block of at least \(cM\) consecutive integers permits an injection \(d\mapsto x_d\) from \(A\)
+into the block with \(d\mid x_d\). Write \(f(n)\) for the infimum of
+admissible \(c\). This is the distinct-multiples problem of Erd\H os and
+Sur\'anyi \cite{ES,E,EP}. We count integers in a block, including both
+endpoints when they are integers and the block is closed.
+
+\lab{Theorem 1.} In this convention, and also for the least integer multiplier,
+\[
+ f(1)=1,\qquad f(n)=2\quad(2\le n\le5),\qquad
+ \boxed{f(n)=3\quad(6\le n\le14).}
+\]
+All these infima are attained.
+
+\lab{Theorem 2 (three-block matching).}
+Let \(M>0\) and let \(d_1,\ldots,d_n\) be distinct real numbers in \((0,M]\).
+For arbitrary real shifts \(r_i\), set
+\[
+ P_i=(r_i+d_i\Z)\cap[0,3M).
+\]
+If \(n\le14\), the sets \(P_i\) admit distinct representatives. For every
+\(n\ge2\) their union has more than \(3\sqrt n\) points. For general \(n\)
+one can match at least \(\min\{n,\lfloor3\sqrt n\rfloor+1\}\) indices
+to distinct points. The last two assertions need no computation.
+
+\lab{Relation to earlier work.}
+Van Doorn, Li and Tang \cite[Thms.~2.1, 3.1 and Rem.~3.3]{VLT}
+determine the guaranteed matching size at length \(2M\) and explain its
+extension below \(3M\). Their results already imply the values through five
+and the obstruction to every multiplier below three from six onwards.
+Section~2 gives the details of the interval convention. The contribution
+studied here is the \emph{upper} bound at the endpoint \(3M\), especially
+the finite cases up to fourteen. We make no priority claim.
+
+\newpage
+\sect{2\quad Sharpness and the two-block case}
+We give elementary witnesses so the finite values do not require any
+unverified computation on the lower-bound side. Their role is to establish
+sharpness, and the general constructions in \cite{VLT} precede this note.
+
+\subt{One and two blocks}
+For \(n=1\), every block of \(M\) integers meets \(M\Z\), whereas
+\(1,\ldots,M-1\) misses it. This proves \(f(1)=1\) by allowing \(M\) to grow.
+For fixed \(n\ge2\), let \(A=\{a,\ldots,a+n-1\}\) and take a large common
+multiple \(X\). The only multiple of any member in the block
+\([X-a+1,X+a-1]\) is \(X\). Its size divided by \(\max A\) tends to two.
+
+For the converse through five, split a block of \(2M\) integers into
+two consecutive blocks of \(M\) integers each. For any \(k\) members of
+\(A\), let \(a,b\) count their distinct multiples on the two sides.
+Each member gives a pair consisting of its last multiple on the left
+and first on the right. Their difference identifies the member, so
+\(k\le ab\). If \(a+b\le k-1\), then \(4k\le(k-1)^2\), impossible for
+\(1\le k\le5\). Hall's theorem \cite{Hall} applies to every subset.
+This is the two-block argument in \cite[\S4]{VLT}.
+
+\subt{The obstruction below three}
+With \(s=2,t=3\), the construction of \cite[Thm.~3.1 and Rem.~3.3]{VLT}
+gives six moduli and at most five points in an open interval of length
+\((3-\varepsilon)M\), for arbitrarily large \(M\). The interval contains
+at least \((3-\varepsilon)M-1\) consecutive integers. For any fixed \(c<3\),
+choose \(0<\varepsilon<\min(1,3-c)\) and then \(M\) large enough to have
+at least \(cM\) integers.
+
+Here is a small explicit realization of the same grid principle. Put
+\(B=140q+13\), with \(q\) a nonnegative integer, and use the six moduli
+\[
+ d_{ij}= B+j-i,\qquad i\in\{0,1,2\},\quad j\in\{0,6\}.
+\]
+We can impose \(X\equiv-i\pmod{d_{ij}}\) simultaneously. Within a row
+the residues agree, and within a column each gcd divides the row difference.
+Across columns, adjacent rows give differences \(5\) or \(7\).
+The relevant gcds are one since \(B\equiv3\pmod5\) and \(B\equiv6\pmod7\).
+For rows \(0,2\) the differences are \(4\) or \(8\), and both moduli are odd.
+The generalized Chinese remainder theorem now gives arbitrarily large \(X\).
+
+For each modulus, two consecutive multiples are \(X+i\) and \(X+B+j\).
+The preceding and following ones are at most \(X-B+4\) and at least
+\(X+2B-2\), respectively. Thus the closed block
+\([X-B+5,X+2B-3]\) contains only five distinct multiples in total.
+Its size divided by \(B+6\) is \(3-25/(B+6)\).
+For fixed \(n>6\), add \(n-6\) unused integers from \([2,B-3]\) for large
+\(q\). The six original members still violate Hall's condition. This proves
+\(f(n)\ge3\) for all \(n\ge6\).
+
+\newpage
+\sect{3\quad A three-block inequality}
+Consider any \(k\) of the progressions in Theorem~2. Their union has
+\(t=a+b+c\) distinct points, split across the three half-open blocks
+\([0,M),[M,2M),[2M,3M)\). Denote the point sets by \(X,Y,Z\) and their
+sizes by \(a,b,c\). Each progression meets every block since its step
+is at most \(M\). As in Section~2, the successive points on either side
+of a cut identify the step. Consequently
+\begin{equation}
+ k\le ab,\qquad k\le bc. \label{cuts}
+\end{equation}
+Write \(m\) for the number of progressions with at least two terms in \(Y\)
+and \(s=k-m\) for the number with exactly one. Let
+\(e=\abs{Y\cap[M,3M/2)}\).
+
+\subt{Counting the first and last middle terms}
+For a progression of step \(d\) with at least two middle terms, the first
+such term \(u\) satisfies \(u-d<M\) and \(u+d<2M\). Hence \(u<3M/2\).
+The last such term \(v\) satisfies \(v-d\ge M\) and \(v+d\ge2M\), so
+\(v\ge3M/2\). Count entries to the first half of the middle block and
+exits from its second half. Each single visit is counted once, and each
+multiple visit twice. Distinct steps give distinct pairs at a fixed cut. Thus
+\begin{equation}
+ k+m\le ae+c(b-e)\le b\max(a,c).                    \label{entry}
+\end{equation}
+For a single visit the fragment has the form \((x,y,z)\in X\times Y\times Z\)
+with \(x+z=2y\) and \(z-x=2d\). Distinct steps imply distinct
+outer pairs, so \(s\le ac\). In particular, if \(C=\max(a,c)\) then
+\begin{equation}
+ 2k=(k+m)+s\le bC+ac=C(t-C),\qquad t-C\ge2\sqrt{k}. \label{size}
+\end{equation}
+The second inequality follows from \(t-C=b+\min(a,c)\) and \(b\min(a,c)\ge k\).
+
+\subt{The size of the union and the matching}
+Write \(w=t-C\). By \eqref{size}, \(t\ge w+2k/w\), whose right-hand side
+is strictly increasing for \(w\ge2\sqrt{k}\). Thus \(t\ge3\sqrt{k}\).
+Equality would force \(w=2\sqrt{k}\), hence \(b=\min(a,c)=\sqrt{k}\),
+and \(C=\sqrt{k}\). Equality in \eqref{size} also forces \(s=ac\).
+In that case all outer pairs occur and their midpoints belong to \(Y\).
+Ordering \(X\) and \(Z\), first increasing \(x\) with \(z\) fixed at its
+minimum, then increasing \(z\) with \(x\) fixed at its maximum, gives
+\(a+c-1\) different midpoints. This exceeds \(b\) for \(k>1\).
+
+By the deficiency form of Hall's theorem \cite[Lemma~2.3]{VLT}, the maximum matching size is
+the minimum of \(n-k+t\) over all subfamilies, including the empty one
+with \(k=t=0\). For \(n\le9\), \(t\ge3\sqrt{k}\ge k\) for all \(k\le n\).
+For \(n>9\), the function \(n-k+3\sqrt{k}\) is concave on \([0,n]\),
+with minimum \(3\sqrt n\) at \(n\) alone. There the union bound is strict.
+Integrality gives the claimed matching estimate for every \(n\).
+
+\newpage
+\sect{4\quad A hand proof through twelve}
+For a sharper estimate on \(s\), use the \(s\) selected outer pairs in
+\(X\times Z\) arising from progressions with just one middle term.
+Their sums take at most \(b\) values, while their differences are all distinct.
+
+\lab{Lemma.} For \(a\le c\), the single-visit count satisfies
+\begin{equation}
+                    s(s-b)\le ab(ac-s).                         \label{energy}
+\end{equation}
+\begin{proof}
+If \(r_y\) selected pairs have midpoint \(y\), Cauchy--Schwarz gives
+\[
+ \sum_{y\in Y}\binom{r_y}{2}
+    =\frac12\Big(\sum_y r_y^2-s\Big)\ge\frac{s(s-b)}{2b}.
+\]
+Swapping right coordinates takes an unordered pair of distinct cells
+of equal sum to an unordered pair of distinct cells of equal difference
+in the full rectangle, since \(x+z=x'+z'\) implies \(z'-x=z-x'\).
+This operation is invertible. If \(h_\delta\) is the multiplicity of
+\(z-x=\delta\) in the full rectangle, then \(h_\delta\le a\).
+At least \(s\) differences occur, so the number of such collisions is at most
+\[
+  \sum_{\delta:h_\delta>0}\binom{h_\delta}{2}
+    \le\frac a2\sum_{\delta:h_\delta>0}(h_\delta-1)
+    \le\frac a2(ac-s).
+\]
+Comparing the two counts proves \eqref{energy}.
+\end{proof}
+Suppose Hall's condition fails. A deficient subfamily of least size \(k\)
+has exactly \(k-1\) neighbors, since otherwise deleting any one member
+leaves a smaller deficient subfamily. Thus \(t=k-1\). The inequalities
+are symmetric under reversing the blocks and exchanging the two middle
+halves, so take \(a\le c\). If \(m>0\) then \(e\ge1\) and \(b-e\ge1\).
+Consequently \eqref{entry} gives \(m\le cb-k\) if \(a=c\), and
+\(m\le\max(0,cb-k-1)\) if \(a<c\).
+
+By \eqref{cuts}, for \(10\le k\le12\) the only triples have
+\(a+b+c=k-1,\ a\le c,\ ab\ge k\). The table lists them all.
+Write \(m_0\) for the upper bound just obtained and \(s_0=k-m_0\).
+\begin{center}\small
+\begin{tabular}{ccrrrrl}
+\toprule
+\(k\)&\((a,b,c)\)&\(m_0\)&\(s_0\)&\(ac\)&\multicolumn{2}{l}{Contradiction at \(s_0\)}\\
+\midrule
+10 & $(2,5,2)$ & 0&10&4& $10>4$ & $s_0>ac$\\
+11 & $(2,6,2)$ & 1&10&4& $10>4$ & $s_0>ac$\\
+11 & $(3,4,3)$ & 1&10&9& $10>9$ & $s_0>ac$\\
+12 & $(2,6,3)$ & 5&7&6& $7>6$ & $s_0>ac$\\
+12 & $(2,7,2)$ & 2&10&4& $10>4$ & $s_0>ac$\\
+12 & $(3,4,4)$ & 3&9&12& $45>36$ & violates \eqref{energy}\\
+12 & $(3,5,3)$ & 3&9&9& $36>0$ & violates \eqref{energy}\\
+12 & $(4,3,4)$ & 0&12&16& $108>48$ & violates \eqref{energy}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last three rows \(s_0\ge b\), so increasing \(s\) only strengthens
+the contradiction. Together with Section~3 this proves the claim through twelve.
+\newpage
+\sect{5\quad The finite check for thirteen and fourteen}
+A deficient family of minimum size \(k\) has exactly \(t=k-1\) points.
+Number them from \(0\) to \(t-1\) in order, writing their coordinates as
+\(u_0<\cdots<u_{t-1}\). The following test uses only their order,
+the division into three blocks, and necessary linear identities.
+
+\subt{A finite list for each progression}
+Retain the last point of a progression in the first block, every one
+of its middle points, and its first point in the third block. Call this
+list of indices a \emph{fragment}. It contains consecutive terms of
+the progression. With \(a,b,c\) fixed, every possible fragment is among
+the \(ac(2^b-1)\) lists obtained by choosing the two ends and any nonempty
+subset of middle indices in order. Discarding other outer terms introduces
+no restriction. In particular, we do not require all indices to be used.
+Reversing the index order swaps \(a\) and \(c\) and preserves all tests.
+
+For instance, on the three blocks \(1,\ldots,5\), \(6,\ldots,10\) and
+\(11,\ldots,15\), the steps \(3,4,5\) give the following fragments in
+actual coordinates and in the ordered union of nine points.
+\begin{center}\small
+\begin{tabular}{ccc}
+\toprule
+Step & Retained coordinates & Fragment (indices from zero)\\
+\midrule
+3 & \(3,6,9,12\) & \(0,3,5,7\)\\
+4 & \(4,8,12\) & \(1,4,7\)\\
+5 & \(5,10,15\) & \(2,6,8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{The compatibility graph}
+Each consecutive pair \(i,j\) of a fragment spans an interval
+\([u_i,u_j]\) whose length is its step. If one such interval of \(p\)
+contains one of \(q\), then the step of \(p\) is at least that of \(q\).
+If there is also a containment in the reverse direction, the steps
+must coincide. Exclude such pairs, including coincident intervals.
+Join every remaining pair by an edge. A real obstruction yields \(k\)
+distinct fragments forming a clique, since equal fragments have equal steps.
+
+\subt{Two exact tests on a clique}
+For each consecutive triple \(i,j,h\) of a fragment, insert the equation
+\(u_i-2u_j+u_h=0\). Let \(R\) be the rational row span of these equations
+and let \(e_i\) be the \(i\)-th coordinate vector. Put
+\(D(p)=e_{p_1}-e_{p_0}\) for the first two indices of fragment \(p\).
+Either condition below rules out the clique.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item \(e_i-e_j\in R\) for some \(i\ne j\), forcing two points to coincide.
+\item \(D(p)-D(q)\in R\) for distinct fragments, forcing two steps to coincide.
+\end{enumerate}
+Both implications hold for real coordinates. If neither condition holds,
+the checker stops with an unresolved family. No assumption of feasibility
+of a surviving pattern is needed.
+
+\newpage
+\sect{6\quad Reproduction and outcome}
+Run \texttt{python3 checks/verify.py} from the directory of this note.
+The appendix reproduces the full program. It uses Python 3.10 or later
+and its standard library. The test visits every positive triple with
+\(a+b+c=k-1\), \(a\le c\), \(ab\ge k\). The rows for \(10\le k\le12\)
+are an overlap check on the hand proof.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(k\) & Triples & Cliques & Equal points & Equal steps & Unresolved\\
+\midrule
+10 & 1 & 0 & 0 & 0 & 0\\
+11 & 2 & 0 & 0 & 0 & 0\\
+12 & 5 & 10 & 10 & 0 & 0\\
+13 & 5 & 569 & 562 & 7 & 0\\
+14 & 9 & 286\,326 & 285\,679 & 647 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equal points take precedence in the table. At \(k=13\), the two nonzero
+counts are \(454\) for \((3,5,4)\) and \(115\) for \((4,4,4)\).
+At \(k=14\) the largest is \(178\,497\) for \((4,5,4)\).
+All cliques are excluded. This completes Theorem~2. Translating a
+block starting at \(L\) gives the shifts \(r_d=-L\) for the original
+moduli \(d\). Section~2 now gives Theorem~1.
+
+\lab{Enumeration.} The program greedily partitions the current candidate
+vertices into independent color classes. A clique of size \(r\) has a last
+vertex in this order whose color is at least \(r\). Processing those
+vertices in reverse, removing each before recursing on its remaining
+neighbors, counts every clique exactly once.
+
+\lab{Elimination.} For a stored row \(w\) with pivot \(j\), the update
+\(v\gets w_jv-v_jw\) clears that pivot without disturbing earlier ones.
+Since \(w_j\ne0\), reduction to zero certifies membership in the row span.
+A reduced equation supported on two opposite coefficients already forces
+equal points. Python's integers are unbounded. A second implementation
+in C++17 uses uncolored recursion and substitution for the last variable
+in each equation. It agrees in all 22 rows. Both use the same mathematical reduction.
+
+\lab{Provenance.} Iv\'an Fuentes organized the cross-review between
+Claude Opus 5.5 and GPT-6.3 Astra. Opus produced an initial solver-based argument through 13
+and reviewed this version adversarially.
+Astra developed the three-block proof and the extension to 14, wrote
+and ran the two checks, and prepared this revision. Fuentes reports
+no personal mathematical verification. No human peer review or formal proof is claimed.
+
+\begingroup\footnotesize
+\renewcommand{\refname}{\normalsize\sffamily\color{ink}References}
+\begin{thebibliography}{VLT}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem[ES]{ES} P. Erd\H os and J. Sur\'anyi,
+\href{https://www.renyi.hu/~p_erdos/1959-07.pdf}{Megjegyz\'esek egy versenyfeladathoz},
+\emph{Mat. Lapok} 10 (1959), 39--48, \S\S10--12.
+\bibitem[E]{E} P. Erd\H os, \href{https://hrj.episciences.org/125/pdf}{Some of my forgotten problems in number theory},
+\emph{Hardy--Ramanujan J.} 15 (1992), 34--50, p.~35.
+\bibitem[EP]{EP} T. Bloom (ed.), \href{https://www.erdosproblems.com/709}{Erd\H os Problem \#709}. See also the
+\href{https://erdosproblemaday.com/report/709}{Erd\H os Problem a Day report}, \S7.
+\bibitem[H]{Hall} P. Hall, \href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}, \emph{J. London Math. Soc.} 10 (1935), 26--30.
+\bibitem[VLT]{VLT} W. van Doorn, Y. Li and Q. Tang, Optimal bounds for an Erd\H os problem on matching integers to distinct multiples,
+\href{https://arxiv.org/abs/2603.28636v1}{arXiv:2603.28636v1} (2026), Theorems 2.1 and 3.1, Remark 3.3.
+\end{thebibliography}
+\endgroup
+
+\newpage
+\sect{Appendix A\quad Enumeration}
+\texttt{checks/verify.py}\hfill{\small\sffamily\color{muted}Lines 1--53\quad / \quad continued overleaf}
+\renewcommand{\theFancyVerbLine}{\sffamily\scriptsize\color{muted}\arabic{FancyVerbLine}}
+\VerbatimInput[fontsize=\small,numbers=left,numbersep=7pt,firstline=1,lastline=53,baselinestretch=0.93]{checks/verify.py}
+\newpage
+\sect{Appendix A\quad Elimination and driver}
+\texttt{checks/verify.py}\hfill{\small\sffamily\color{muted}Lines 56--108\quad / \quad lines 54--55 are blank}
+\VerbatimInput[fontsize=\small,numbers=left,numbersep=7pt,firstline=56,firstnumber=56,baselinestretch=0.93]{checks/verify.py}
+\end{document}
